@@ -1,0 +1,8 @@
+# Big generated test inputs: regenerate with tools/make_tests.py (hashes in task/tests/INPUTS.sha256)
+task/tests/binary.txt
+task/tests/long-word.txt
+task/tests/many-unique.txt
+task/tests/wiki-64m.txt
+# Written by infra/sshcfg.sh for the boxes of the day
+infra/ssh_config
+out/

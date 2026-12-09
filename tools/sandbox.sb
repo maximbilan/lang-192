@@ -1,0 +1,22 @@
+(version 1)
+(allow default)
+; Writes: only the agent's workspace, the CLI's own state and caches.
+(deny file-write* (subpath "/Users/me"))
+(allow file-write*
+  (subpath (param "WS"))
+  (subpath "/Users/me/.claude")
+  (regex #"^/Users/me/\.claude\.json")
+  (subpath "/Users/me/.cache")
+  (subpath "/Users/me/Library/Caches"))
+; Reads: no projects, documents, memory, or the other languages' workspaces.
+(deny file-read*
+  (subpath "/Users/me/Developer")
+  (subpath "/Users/me/Documents")
+  (subpath "/Users/me/Desktop")
+  (subpath "/Users/me/Downloads")
+  (regex #"^/Users/me/\.claude/projects/-Users-me-Developer")
+  (regex #"^/Users/me/\.claude/projects/-Users-me-lang192-arena")
+  (subpath (param "ARENA")))
+(allow file-read*
+  (subpath (param "WS"))
+  (regex #"^/Users/me/\.claude/projects/-Users-me-lang192-arena-__LANG__(/|$)"))

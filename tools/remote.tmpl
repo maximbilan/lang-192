@@ -1,0 +1,13 @@
+#!/bin/bash
+# ./remote '<command>'
+# Copies this folder to the dev box, runs the command there (in the copy, on Linux
+# aarch64), then copies new or changed files back. Build folders stay remote.
+D="$(cd "$(dirname "$0")" && pwd)"
+SSH="ssh -F /dev/null -i __KEY__ -o IdentitiesOnly=yes -o IdentityAgent=none -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=__KH__ -o LogLevel=ERROR -o ServerAliveInterval=30"
+DEST="__USER__@__HOST__"
+EX="--exclude=/tests --exclude=/remote --exclude=target --exclude=.build --exclude=zig-out --exclude=.zig-cache --exclude=__pycache__ --exclude=node_modules"
+/usr/bin/rsync -a --del $EX -e "$SSH" "$D/" "$DEST:ws/" || { echo "remote: upload failed" >&2; exit 255; }
+$SSH "$DEST" "cd ws && export PATH=/opt/lang192/bin:/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 && timeout 1200 bash -c $(printf %q "$*")"
+code=$?
+/usr/bin/rsync -a -u --max-size=50m $EX -e "$SSH" "$DEST:ws/" "$D/" 2>/dev/null
+exit $code

@@ -1,0 +1,9 @@
+c              1.82s ok 56 samples
+go             2.12s ok 62 samples
+java           8.53s ok 186 samples
+js            10.75s ok 231 samples
+python        20.03s ok 412 samples
+python-ft     29.33s ok 593 samples
+rust           1.72s ok 54 samples
+swift          2.34s ok 66 samples
+zig            1.65s ok 52 samples

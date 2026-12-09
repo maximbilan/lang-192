@@ -1,0 +1,9 @@
+2026-12-07T17:49:03Z rust       n=32   rep=1      4.52s   19.7 GB WRONG
+2026-12-07T17:49:08Z swift      n=32   rep=1      7.79s   11.9 GB WRONG
+2026-12-07T17:49:16Z go         n=32   rep=1      6.44s   26.2 GB WRONG
+2026-12-07T17:49:22Z zig        n=32   rep=1      7.50s   16.7 GB WRONG
+2026-12-07T17:49:30Z java       n=32   rep=1     10.35s   32.3 GB WRONG
+2026-12-07T17:49:40Z js         n=32   rep=1     24.84s   22.2 GB WRONG
+2026-12-07T17:50:05Z c          n=32   rep=1      6.65s   19.0 GB WRONG
+2026-12-07T17:50:11Z python     n=32   rep=1     88.96s   21.5 GB WRONG
+2026-12-07T17:51:40Z python-ft  n=32   rep=1    121.91s   17.8 GB WRONG

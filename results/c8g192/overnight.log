@@ -1,0 +1,108 @@
+19:35:45 waiting for setup
+19:37:05 data
++ BUCKET=lang192-XXXXXXXX
++ STEP=data
++ NAME=enwiki-20261201-pages-articles.xml
++ command -v aws
++ curl -fsSL https://awscli.amazonaws.com/awscli-exe-linux-aarch64.zip -o /tmp/awscli.zip
++ cd /tmp
++ unzip -q -o awscli.zip
++ sudo ./aws/install
+You can now run: /usr/local/bin/aws --version
+Tip: run 'aws configure agent-toolkit' to set up AWS skills and the AWS MCP server for your AI coding agent(s).
++ case $STEP in
++ sudo mkdir -p /mnt/ram
++ mountpoint -q /mnt/ram
++ sudo mount -t tmpfs -o size=160G,mpol=interleave,mode=1777 tmpfs /mnt/ram
++ '[' '!' -f /mnt/ram/enwiki-20261201-pages-articles.xml ']'
++ aws s3 cp s3://lang192-XXXXXXXX/enwiki-20261201-pages-articles.xml.bz2 -
+++ nproc
++ lbzip2 -d -n 192
+
+real	0m53.076s
+user	90m10.478s
+sys	2m0.063s
++ aws s3 cp s3://lang192-XXXXXXXX/enwiki-20261201-pages-articles.xml.sha256 /tmp/enwiki-20261201-pages-articles.xml.sha256 --only-show-errors
++ cd /mnt/ram
++ sha256sum -c /tmp/enwiki-20261201-pages-articles.xml.sha256
+enwiki-20261201-pages-articles.xml: OK
++ chmod 444 /mnt/ram/enwiki-20261201-pages-articles.xml
++ lscpu
++ grep -E 'Model name|^CPU\(s\)|NUMA node'
+CPU(s):                                  192
+Model name:                              Neoverse-V2
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-95
+NUMA node1 CPU(s):                       96-191
++ free -g
++ head -2
+               total        used        free      shared  buff/cache   available
+Mem:             371         114         249         110         119         256
+19:39:26 build
++ BUCKET=lang192-XXXXXXXX
++ STEP=build
++ NAME=enwiki-20261201-pages-articles.xml
++ command -v aws
++ case $STEP in
++ id bench
++ sudo useradd -m -s /bin/bash bench
++ sudo rm -rf /opt/entries
++ sudo cp -r /home/ubuntu/entries /opt/entries
++ sudo chown -R bench:bench /opt/entries
++ for d in /opt/entries/*/
+++ basename /opt/entries/c/
++ lang=c
++ sudo -u bench -H bash -c 'cd /opt/entries/c/ && PATH=/opt/lang192/bin:/usr/bin:/bin ./build.sh'
++ echo 'c built'
+c built
++ for d in /opt/entries/*/
+++ basename /opt/entries/go/
++ lang=go
++ sudo -u bench -H bash -c 'cd /opt/entries/go/ && PATH=/opt/lang192/bin:/usr/bin:/bin ./build.sh'
++ echo 'go built'
+go built
++ for d in /opt/entries/*/
+++ basename /opt/entries/java/
++ lang=java
++ sudo -u bench -H bash -c 'cd /opt/entries/java/ && PATH=/opt/lang192/bin:/usr/bin:/bin ./build.sh'
++ echo 'java built'
+java built
++ for d in /opt/entries/*/
+++ basename /opt/entries/js/
++ lang=js
++ sudo -u bench -H bash -c 'cd /opt/entries/js/ && PATH=/opt/lang192/bin:/usr/bin:/bin ./build.sh'
++ echo 'js built'
+js built
++ for d in /opt/entries/*/
+++ basename /opt/entries/python-ft/
++ lang=python-ft
++ sudo -u bench -H bash -c 'cd /opt/entries/python-ft/ && PATH=/opt/lang192/bin:/usr/bin:/bin ./build.sh'
++ echo 'python-ft built'
+python-ft built
++ for d in /opt/entries/*/
+++ basename /opt/entries/python/
++ lang=python
++ sudo -u bench -H bash -c 'cd /opt/entries/python/ && PATH=/opt/lang192/bin:/usr/bin:/bin ./build.sh'
++ echo 'python built'
+python built
++ for d in /opt/entries/*/
+++ basename /opt/entries/rust/
++ lang=rust
++ sudo -u bench -H bash -c 'cd /opt/entries/rust/ && PATH=/opt/lang192/bin:/usr/bin:/bin ./build.sh'
++ echo 'rust built'
+rust built
++ for d in /opt/entries/*/
+++ basename /opt/entries/swift/
++ lang=swift
++ sudo -u bench -H bash -c 'cd /opt/entries/swift/ && PATH=/opt/lang192/bin:/usr/bin:/bin ./build.sh'
++ echo 'swift built'
+swift built
++ for d in /opt/entries/*/
+++ basename /opt/entries/zig/
++ lang=zig
++ sudo -u bench -H bash -c 'cd /opt/entries/zig/ && PATH=/opt/lang192/bin:/usr/bin:/bin ./build.sh'
++ echo 'zig built'
+zig built
+19:39:39 film start
+19:41:06 sweep start
+23:59:51 repeats start

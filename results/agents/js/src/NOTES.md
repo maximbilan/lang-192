@@ -1,0 +1,9 @@
+# wordfreq (JavaScript / Node.js)
+
+All code is in `wordfreq.js`. `run.sh` runs it with `node --single-threaded-gc`, and `build.sh` does nothing.
+
+- **Split:** The file is cut into `T` byte ranges. Each boundary moves forward to a word boundary, so a word belongs to the range it starts in. Each range goes to one `worker_thread`. With `T=1` everything runs on the main thread.
+- **Count:** Each worker reads its range with `fs.readSync` in 1 MB chunks. A partial word at the end of a chunk is carried into the next one, and the buffer doubles if a single word fills it. The tokenizer tests for letters with `(b|32)-97 < 26`, hashes with FNV-1a plus a murmur-style finalizer, and looks words up in an open-addressing table. Each slot is four int32s in one array: hash, length, arena offset and the low 32 bits of the count. A side array holds the high bits, because counts can exceed 2^32. Word bytes are stored lowercased in a byte arena.
+- **Merge:** Each worker writes its table into a `SharedArrayBuffer`, grouped into `T` partitions by the top bits of the hash. The main thread sends every buffer to every worker, and worker `j` merges partition `j` from all of them into a fresh table. That worker then reports its unique count and its top 1000, chosen with a size-1000 heap ordered by count descending, then bytes ascending. The main thread adds up the totals and unique counts, sorts the candidates (at most `T*1000`), and prints.
+- **Profile:** The time goes to hash-table cache misses and to the per-byte scan loop. Set `WF_TIME=1` to print phase timings to stderr.
+- **Tried and dropped:** Batching lookups and touching their slots first, to overlap cache misses, was slower. `--single-threaded-gc` made no measurable difference. It stays in `run.sh` only so GC helper threads don't compete with the workers.

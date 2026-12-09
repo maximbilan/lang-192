@@ -1,0 +1,25 @@
+film start 17:55
+c              6.61s ok 152 samples
+go             6.43s ok 148 samples
+java           8.36s ok 186 samples
+js            24.91s ok 515 samples
+python        88.88s ok 1786 samples
+python-ft    122.09s ok 2446 samples
+rust           4.51s ok 110 samples
+swift          7.79s ok 175 samples
+zig            7.50s ok 170 samples
+sweep start 17:59
+2026-12-07T17:59:50Z go         n=4    rep=1     44.85s   17.2 GB ok
+2026-12-07T18:00:35Z go         n=32   rep=1      6.45s   26.2 GB ok
+2026-12-07T18:00:41Z java       n=32   rep=1      8.47s   32.4 GB ok
+2026-12-07T18:00:50Z c          n=4    rep=1     49.12s   10.4 GB ok
+2026-12-07T18:01:39Z python-ft  n=8    rep=1    459.52s   13.4 GB ok
+2026-12-07T18:09:18Z rust       n=4    rep=1     32.32s   11.9 GB ok
+2026-12-07T18:09:51Z python     n=4    rep=1    654.58s   15.8 GB ok
+2026-12-07T18:20:45Z zig        n=2    rep=1    103.33s    5.1 GB ok
+2026-12-07T18:22:29Z c          n=1    rep=1    191.36s    6.3 GB ok
+2026-12-07T18:25:40Z python     n=1    rep=1   2371.93s    5.9 GB ok
+2026-12-07T19:05:12Z swift      n=24   rep=1     10.07s   12.8 GB ok
+2026-12-07T19:05:22Z swift      n=2    rep=1    100.21s    8.4 GB ok
+Terminated
+repeats start 19:28

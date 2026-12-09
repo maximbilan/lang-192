@@ -1,0 +1,19 @@
+agent-rust ready
+rust: pid 55082
+agent-java ready
+java: pid 55170
+agent-js ready
+js: pid 55266
+agent-zig ready
+zig: pid 55358
+agent-swift ready
+swift: pid 55403
+agent-python-ft ready
+python-ft: pid 55539
+arena: 18:21 -> 19:06 (45 min): rust java js zig swift python-ft
+rust: finished by itself at 18:45:40; kit local ok, remote ok; verify: passed 45, failed 0
+java: finished by itself at 18:45:52; kit local ok, remote ok; verify: passed 45, failed 0
+js: finished by itself at 18:46:04; kit local ok, remote ok; verify: passed 45, failed 0
+zig: finished by itself at 18:46:15; kit local ok, remote ok; verify: passed 45, failed 0
+swift: finished by itself at 18:46:25; kit local ok, remote ok; verify: passed 45, failed 0
+python-ft: finished by itself at 18:46:40; kit local ok, remote ok; verify: passed 45, failed 0

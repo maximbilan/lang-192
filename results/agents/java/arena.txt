@@ -1,0 +1,1 @@
+java: finished by itself at 18:45:52; kit local ok, remote ok; verify: passed 45, failed 0
